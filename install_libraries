@@ -1,1 +1,2 @@
 !pip install -U transformers accelerate bitsandbytes pillow
+!pip install av
