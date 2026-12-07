@@ -1,0 +1,13 @@
+question = (
+    "You are a baby monitor assistant. Look at this image and decide the baby's state. "
+    "Choose exactly one of: asleep, awake, crying, upset, no_baby_visible. "
+    'Answer only with JSON like {"state": "...", "reason": "one short sentence"}.'
+)
+
+conversation = [
+    {"role": "user", "content": [
+        {"type": "image"},
+        {"type": "text", "text": question},
+    ]}
+]
+prompt = processor.apply_chat_template(conversation, add_generation_prompt=True)
