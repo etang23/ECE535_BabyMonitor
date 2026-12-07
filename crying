@@ -1,0 +1,14 @@
+import json, re
+
+def parse(answer):
+    match = re.search(r"\{.*\}", answer, re.DOTALL)
+    try:
+        return json.loads(match.group())
+    except Exception:
+        return {"state": "unknown", "reason": answer.strip()}
+
+result = parse(answer)
+print(f"Report: The baby appears to be {result['state'].replace('_', ' ')}. {result['reason']}")
+
+if result["state"] == "crying":
+    trigger_alert()
