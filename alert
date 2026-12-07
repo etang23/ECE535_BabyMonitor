@@ -1,0 +1,13 @@
+import numpy as np
+from IPython.display import Audio, display
+
+def make_alarm(duration=2.0, freq=880, sr=22050):
+    t = np.linspace(0, duration, int(sr * duration), endpoint=False)
+    tone = 0.5 * np.sin(2 * np.pi * freq * t)
+    # make it beep on and off so it's attention-grabbing
+    beeps = tone * (np.sin(2 * np.pi * 4 * t) > 0)
+    return Audio(beeps, rate=sr, autoplay=True)
+
+def trigger_alert():
+    print("⚠️ ALERT: Baby may be crying!")
+    display(make_alarm())
