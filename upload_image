@@ -1,0 +1,10 @@
+from google.colab import files
+from PIL import Image
+from IPython.display import display
+
+uploaded = files.upload()
+
+image_path = next(iter(uploaded))
+image = Image.open(image_path).convert("RGB")
+
+display(image)
